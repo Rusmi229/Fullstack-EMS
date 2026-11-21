@@ -24,13 +24,12 @@ const Employees = () => {
     },1000)
   }, [selectdDept])
 
-  const filtered = employees.filter((emp)=> `${emp.firstName} ${emp.lastName} 
-  ${emp.position}`.toLowerCase().includes(search.toLowerCase()))
-
-
   useEffect(()=>{
     fetchEmployees();
   },[fetchEmployees])
+  const filtered = employees.filter((emp)=> `${emp.firstName} ${emp.lastName} 
+  ${emp.position}`.toLowerCase().includes(search.toLowerCase()))
+
   return (
     <div className="animate-fade-in">
        {/* ----- header -----*/}
@@ -144,3 +143,4 @@ const Employees = () => {
 }
 
 export default Employees
+

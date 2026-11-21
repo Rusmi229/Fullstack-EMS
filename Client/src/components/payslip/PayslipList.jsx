@@ -1,0 +1,87 @@
+import React from "react";
+import { format } from "date-fns";
+import { Download } from "lucide-react";
+
+const PayslipList = ({ payslips, isAdmin }) => {
+    return (
+        <div className="card overflow-hidden">
+            <div className="overflow-x-auto">
+                <table className="table-modern">
+                    <thead>
+                        <tr>
+                            {isAdmin && <th>Employee</th>}
+                            <th>Period</th>
+                            <th>Basic Salary</th>
+                            <th>Net Salary</th>
+                            <th>Status</th>
+                            <th className="text-center">Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {payslips.length === 0 ? (
+                            <tr>
+                                <td
+                                    colSpan={isAdmin ? 6 : 5}
+                                    className="text-center py-12 text-slate-400"
+                                >
+                                    No payslips found
+                                </td>
+                            </tr>
+                        ) : (
+                            payslips.map((payslip) => {
+                                return (
+                                    <tr key={payslip._id || payslip.id}>
+                                        {isAdmin && (
+                                            <td className="text-slate-900">
+                                                {payslip.employee?.firstName}{" "}
+                                                {payslip.employee?.lastName}
+                                            </td>
+                                        )}
+
+                                       <td className="text-slate-500">
+    {format(
+        new Date(
+            Number(payslip.year),
+            Number(payslip.month) - 1
+        ),
+        "MMM yyyy"
+    )}
+</td>
+
+                                        <td className="text-slate-600">
+                                            ${(payslip.basicSalary ?? 0).toLocaleString()}
+                                        </td>
+
+                                        <td className="font-medium text-slate-800">
+                                            ${(payslip.netSalary ?? 0).toLocaleString()}
+                                        </td>
+
+                                        <td>
+                                            {payslip.status}
+                                        </td>
+
+                                        <td className="text-center">
+                                           <button
+  onClick={() =>
+    window.open(`/print/payslips/${payslip._id}`, "_blank")
+  }
+  className="inline-flex items-center px-3 py-1.5 text-xs font-medium rounded text-blue-600 bg-blue-50
+  hover:bg-blue-100 transition-colors ring-1 ring-blue-600/10"
+>
+  <Download className="w-4 h-4" />
+  Download
+</button>
+                                        </td>
+                                    </tr>
+                                );
+                            })
+                        )}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    );
+};
+
+export default PayslipList;

@@ -7,6 +7,15 @@ export const dummyAdminDashboardData = {
     todayAttendance: 1,
     pendingLeaves: 1,
 };
+export const dummyPayslipsData = [
+  {
+    _id: "1",
+    employee: "John Doe",
+    month: "November",
+    year: 2026,
+    amount: 25000,
+  },
+];
 
 export const dummyEmployeeDashboardData = {
     currentMonthAttendance: 20,
