@@ -7,7 +7,7 @@ const leaveApplicationSchema = new mongoose.Schema({
         startDate: {type: Date, required: true },
         endDate: {type: Date, required: true },
         reason: {type: String, required: true },
-        status: {type: string, enum: ["PENDING","APPROVED","REJECTED"],default:"PENDING"},
+        status: {type: String, enum: ["PENDING","APPROVED","REJECTED"],default:"PENDING"},
 
 
 },{timestapms: true})
