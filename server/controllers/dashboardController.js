@@ -2,7 +2,7 @@ import { DEPARTMENTS } from "../constants/departments.js";
 import Attendance from "../models/Attendance.js";
 import Employee from "../models/Employee.js";
 import LeaveApplication from "../models/LeaveApplication.js";
-import Payslip from "../models/Payslip";
+import Payslip from "../models/Payslip.js";
 
 // Get dashboard for employee and admin
 //GET /api/dashboard
@@ -16,7 +16,7 @@ export const getDashboard = async (req, res) => {
                 Attendance.countDocuments({
                     date: {
                         $gte: new Date(new date().setHourse(0,0,0,0)),
-                        $1t: new Date(new date().setHourse(24,0,0,0)),
+                        $lt: new Date(new date().setHourse(24,0,0,0)),
                     }
                 }),
                 LeaveApplication.countDocuments({status: "PENDING"})
@@ -42,16 +42,16 @@ export const getDashboard = async (req, res) => {
                     date: {
                         $gte: new Date(today.getFullYear(), today.getMonth
                     (), 1),
-                        $1t: new Date(today.getFullYear(), today.getMonth()
+                        $lt: new Date(today.getFullYear(), today.getMonth()
                     + 1, 1),
                     }
-                })
+                }),
                 LeaveApplication.countDocuments({
                     employeeId: employee._id,
                     status: "PENDING",
                 }),
                 Payslip.findOne({employeeId: employee._id,}).sort({
-                    createdAt: -1 {).lean(),
+                    createdAt: -1 }).lean(),
                      ])
 
                      return res.json({
