@@ -35,8 +35,8 @@ const CheckInButton = ({todayRecord, onAction}) => {
             <button
     onClick={handleAttendance}
     disabled={loading}
-    className={`w-full max-w-xs flex justify-between items-center gap-8 p-4 rounded-xl bg-gradient-to-br text-white ${
-        isCheckedIn
+    className={`w-full max-w-xs flex justify-between items-center gap-8 p-4 rounded-xlbg-gradient-to-br text-white ${
+ isCheckedIn
             ? "from-slate-700 to-slate-900"
             : "from-indigo-600 to-indigo-700"
     }`}
