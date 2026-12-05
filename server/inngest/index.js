@@ -53,9 +53,8 @@ const autoCheckout = inngest.createFunction(
         ().getTime() + 1 * 60 * 60 * 1000))
 
         attendance = await Attendance.findById(attendanceId)
-        if(!attendance?.checkout){
-            attendance.checkOut = new Date(attendance.checkIn).
-            getTime() + 4 * 60 * 60 * 1000;
+        if(!attendance?.checkout)
+            attendance.checkout = new Date(attendance.checkIn.getTime() + 4 * 60 * 60 * 1000);
             attendance.workingHours = 4;
             attendance.dayType = "Half Day";
             attendance.status = "LATE";
@@ -63,8 +62,6 @@ const autoCheckout = inngest.createFunction(
         }
     
     }
-
-    },
 );
 
 // Send Email to admin, If admin doesn't take action on leave application within 24 hours
@@ -115,8 +112,7 @@ const attendanceReminderCron = inngest.createFunction(
     // Step 1: Get today's date range (IST)
     const today = await step.run("get-today-date",()=>{
         const startUTC = new Date(new Date().toLocaleDateString
-        ("en-CA", {timeZone: "Asia/Dhaka"}) + "T00:00:00+06:00");
-        const endUTC = new Date(startUTC.getTime() + 24 * 60 * 60 * 1000);
+        ("en-CA", { timeZone: "Asia/Dhaka"}) + "T00:00+06:00");
         return {startUTC: startUTC.toISOString(), endUTC:
             endUTC.toISOString()}
         })
