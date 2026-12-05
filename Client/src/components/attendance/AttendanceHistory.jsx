@@ -2,9 +2,9 @@ import React from 'react'
 import {format} from 'date-fns'
 import { getWorkingHoursDisplay } from '../../assets/assets';
 const getDayTypeDisplay = (record) => {
-    if (record.isWeekend) {
+    if (!record.checkOut) {
         return {
-            label: "Weekend",
+            label: "In progress",
             className: "badge-warning"
         };
     }

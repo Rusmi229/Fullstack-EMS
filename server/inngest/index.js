@@ -54,7 +54,7 @@ const autoCheckout = inngest.createFunction(
 
         attendance = await Attendance.findById(attendanceId)
         if(!attendance?.checkout){
-            attendance.checkout = new Date(attendance.checkIn).
+            attendance.checkOut = new Date(attendance.checkIn).
             getTime() + 4 * 60 * 60 * 1000;
             attendance.workingHours = 4;
             attendance.dayType = "Half Day";
@@ -115,7 +115,7 @@ const attendanceReminderCron = inngest.createFunction(
     // Step 1: Get today's date range (IST)
     const today = await step.run("get-today-date",()=>{
         const startUTC = new Date(new Date().toLocaleDateString
-        ("en-CA", {timeZone: "Asia/Dhaka"}) + "T00:00:00+05:30");
+        ("en-CA", {timeZone: "Asia/Dhaka"}) + "T00:00:00+06:00");
         const endUTC = new Date(startUTC.getTime() + 24 * 60 * 60 * 1000);
         return {startUTC: startUTC.toISOString(), endUTC:
             endUTC.toISOString()}
@@ -190,6 +190,7 @@ const attendanceReminderCron = inngest.createFunction(
                     })
                 })
             }
+            await Promise.all(emailPromises)
             return {totalactive: activeEmployees.length, onLeave:
                 onLeaveIds.length, checkeIn: checkeInIds.length, absent:
                 absentEmployees.length}

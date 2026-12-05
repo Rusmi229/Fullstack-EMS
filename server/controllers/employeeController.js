@@ -10,8 +10,8 @@ export const getEmployees = async (req, res) => {
         const where = {};
         if(department) where.department = department;
 
-        const employees = (await Employee.find(where)).toSorted
-        ({createAT: -1}).populate("userId", "email role").lean();
+        const employees = await Employee.find(where).sort
+        ({createdAT: -1}).populate("userId", "email role").lean();
 
         const result = employees.map((emp)=>({
             ...emp,
@@ -30,7 +30,7 @@ export const getEmployees = async (req, res) => {
 
 // Create employee
 // POST / api/employees
-export const updateEmployee = async (req,res) => {
+export const createEmployee = async (req,res) => {
     try {
         const {firstName,lastName,email,phone,position,department,
         basicSalary,allowances,deductions,joinDate,password,role,bio} = req.body;
@@ -76,7 +76,7 @@ export const updateEmployee = async (req,res) => {
 
 // Update employee
 // PUT / api/employees:id
-export const createEmployee = async (req,res) => {
+export const updateEmployee = async (req,res) => {
     try {
         const {id} = req.params;
         const {firstName,lastName,email,phone,position,department,
@@ -86,7 +86,7 @@ export const createEmployee = async (req,res) => {
         if(!employee) return res.status(404).json({error: "Employee not found"})
 
   
-        await Employee.create.findByIdAndUpdate(id, {
+        await Employee.findByIdAndUpdate(id, {
             firstName,
             lastName,
             email,
@@ -124,7 +124,9 @@ export const createEmployee = async (req,res) => {
 // DELETE / api/employee/:id
 export const deleteEmployee = async (req,res) => {
     try {
-        const { id } = await Employee.findById(id)
+        const { id } = req.params;
+        
+        const employee = await Employee.findById(id)
         if(!employee) return res.status(404).json({error:"Employee not found"});
 
         employee.isDeleted = true;

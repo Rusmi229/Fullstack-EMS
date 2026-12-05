@@ -1,8 +1,15 @@
 import LoginLeftSide from "../components/LoginLeftSide"
 import { ArrowRightIcon, ShieldCheck,UserRound } from "lucide-react";
-import { Link } from "react-router-dom";
+import { Link, Navigate } from "react-router-dom";
+import { useAuth } from "../context/AuthContext";
+import Loading from "../components/Loading";
 
 const LoginLanding = () => {
+
+  const {user, loading} = useAuth()
+  
+    if(loading) return <Loading />
+    if(user) return <Navigate to="/" />
 
     const portaloptions = [
       {
@@ -21,7 +28,7 @@ const LoginLanding = () => {
     ]
   
   return (
-    <div className="min-h-screen flex flex-col md:flex-col md:flex-row">
+    <div className="min-h-screen flex flex-col md:flex-col, md:flex-row">
        <LoginLeftSide />
 
       <div className="w-full md:w-1/2 flex flex-col items-center justify-center p-6 sm:p-12 

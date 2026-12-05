@@ -6,6 +6,6 @@ const leaveRouter = Router();
 
 leaveRouter.post("/",protect,createLeave)
 leaveRouter.get("/",protect,geteLeaves)
-leaveRouter.patch("/",protect,protectAdmin,updateLeaveStatus)
+leaveRouter.patch("/:id",protect,protectAdmin,updateLeaveStatus)
 
 export  default leaveRouter;
