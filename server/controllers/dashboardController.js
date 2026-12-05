@@ -15,8 +15,8 @@ export const getDashboard = async (req, res) => {
                 Employee.countDocuments({isDeleted: {$ne: true }}),
                 Attendance.countDocuments({
                     date: {
-                        $gte: new Date(new date().setHourse(0,0,0,0)),
-                        $lt: new Date(new date().setHourse(24,0,0,0)),
+                        $gte: new Date(new Date().setHours(0,0,0,0)),
+                        $lt: new Date(new Date().setHours(24,0,0,0)),
                     }
                 }),
                 LeaveApplication.countDocuments({status: "PENDING"})
@@ -31,7 +31,7 @@ export const getDashboard = async (req, res) => {
         }else{
 
             const employee = await Employee.findOne({
-                userID: session.userId,
+                userId: session.userId,
             }).lean();
             if (!employee) return res.status(404).json({ error: "Employee not found"});
             const today = new Date();

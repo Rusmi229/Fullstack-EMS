@@ -13,7 +13,6 @@ const PayslipList = ({ payslips, isAdmin }) => {
                             <th>Period</th>
                             <th>Basic Salary</th>
                             <th>Net Salary</th>
-                            <th>Status</th>
                             <th className="text-center">Actions</th>
                         </tr>
                     </thead>
@@ -22,7 +21,7 @@ const PayslipList = ({ payslips, isAdmin }) => {
                         {payslips.length === 0 ? (
                             <tr>
                                 <td
-                                    colSpan={isAdmin ? 6 : 5}
+                                    colSpan={isAdmin ? 5 : 4}
                                     className="text-center py-12 text-slate-400"
                                 >
                                     No payslips found
@@ -55,10 +54,6 @@ const PayslipList = ({ payslips, isAdmin }) => {
 
                                         <td className="font-medium text-slate-800">
                                             ${(payslip.netSalary ?? 0).toLocaleString()}
-                                        </td>
-
-                                        <td>
-                                            {payslip.status}
                                         </td>
 
                                         <td className="text-center">

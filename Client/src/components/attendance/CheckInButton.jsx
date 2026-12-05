@@ -1,18 +1,23 @@
+import { Loader2 as Loader2Icon, LogOut as LogOutIcon, LogIn as LogInIcon } from "lucide-react"
 import React, { useState } from 'react'
-import { Loader2 as Loader2Icon, LogOut as LogOutIcon, LogIn as LogInIcon } from "lucide-react";
+import api from "../../api/axios"
+import toast from "react-hot-toast"
 
 const CheckInButton = ({todayRecord, onAction}) => {
     const [loading, setLoading] = useState(false)
 
     const handleAttendance = async () => {
         setLoading(true)
-        setTimeout(()=>{
-            setLoading(false)
+        try{
+            await api.post("/attendance");
             onAction()
-        },1000)
-    }
-
-    if(todayRecord?.checkOut){
+    } catch (error){
+        toast.error(error?.response?.data?.error || error?.message);
+       }
+      setLoading(false)
+     }
+     
+     if(todayRecord?.checkOut){
         return (
             <div className='flex flex-col items-center justify-center p-8 bg-slate-50 rounded-2xl border border-slate-200'>
                 <h3 className='text-lg font-bold text-slate-900'>Work Day Completed</h3>
@@ -21,7 +26,9 @@ const CheckInButton = ({todayRecord, onAction}) => {
         )
     }
 
-    const isCheckedIn = !!todayRecord?.isCheckedIn;
+    const isCheckedIn = !!
+    todayRecord?.ischeckIn && !
+    todayRecord?.ischeckOut;
 
     return (
         <div className='absolute bottom-4 right-4 flex flex-col z-10'>

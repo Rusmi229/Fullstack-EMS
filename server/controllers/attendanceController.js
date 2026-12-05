@@ -9,7 +9,7 @@ import Employee from "../models/Employee.js";
 export const clockInOut = async(req,res) => {
    try {
     const session = req.session;
-    const employee = await Employee.findOne({userId:session.userId})
+    const employee = await Employee.findOne({userId:session?.userId || session?.user?.id});
     if(!employee) return res.status(404).json({error: "Employee not found"});
     if(employee.isDeleted) return res.status(403).json({error: "Your account is deactivated.You can't clock in/out",
 
@@ -66,7 +66,7 @@ export const clockInOut = async(req,res) => {
     
    } catch (error) {
       console.error("Attendance Error:",error);
-      return res.status(500).json({error:"Opearion failed"});
+      return res.status(500).json({error:"Operation failed"});
    }
 
 }
@@ -76,10 +76,11 @@ export const getaAttendance = async(req,res) => {
 
      try {
     const session = req.session;
-    const employee = await Employee.findOne({userId:session.userId})
+    const employee = await Employee.findOne({userId:session?.userId || session?.user?.id});
     if(!employee) return res.status(404).json({error: "Employee not found"});
     const limit = parseInt(req.query.limit || 30);
-    const history = (await Attendance.find({employeeId: employee._id})).sort({date: -1}).limit(limit)
+    const history = await Attendance.find({employeeId: employee._id})
+    .sort({date: -1}).limit(limit);
     return res.json({
         data:history,
         employee: {isDeleted: employee.isDeleted}
