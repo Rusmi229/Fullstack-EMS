@@ -29,7 +29,7 @@ const CheckInButton = ({todayRecord, onAction}) => {
     const isCheckedIn = !!todayRecord?.checkIn && !todayRecord?.checkOut;
 
     return (
-        <div className='absolute bottom-4 right-4 flex flex-col z-10'>
+        <div className='fixed bottom-6 right-6 flex flex-col z-40'>
             <button
     onClick={handleAttendance}
     disabled={loading}
