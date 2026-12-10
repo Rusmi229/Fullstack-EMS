@@ -54,7 +54,7 @@ const AttendanceHistory = ({history}) => {
                 <td className="px-6 py-4 font-medium text-slate-600">
                     {record.checkOut ? format(new Date(record.checkOut), "hh:mm a") : "-"}
                 </td>
-                <td className="px-6 py-4 font-medium text-slate-600 font-medium">
+                <td className="px-6 py-4 font-medium text-slate-600">
 
                     {getWorkingHoursDisplay(record)}
                 </td>
